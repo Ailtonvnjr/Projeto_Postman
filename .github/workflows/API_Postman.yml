@@ -1,0 +1,23 @@
+name: Primeiro Pipeline de Testes de API
+
+on:
+  workflow_dispatch:
+    branches:
+      - main
+
+jobs:
+  testes-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Executar testes com Postman CLI
+        uses: postmanlabs/postman-cli-action@v1
+        with:
+          command: >
+            collection run postman/collections/API_Postman
+            --environment postman/environments/API_Postman-env
+            --env-var projetoQAAutomationEmail=${{ secrets.PIPE_POSTMAN  }}
+            --env-var projetoQAAutomationPassword=${{ secrets.PASSWORD }}

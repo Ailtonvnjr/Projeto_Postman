@@ -1,0 +1,63 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/products"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Teclado Mecânico Wireless",
+        "price": 549.99,
+        "stock_quantity": 37,
+        "sku": "TCMW-2024B",
+        "category_id": 1,
+        "supplier_id": 1
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 14,
+          "category_id": 3,
+          "supplier_id": 2,
+          "name": "Suporte para Notebook",
+          "slug": "suporte-para-notebook",
+          "description": null,
+          "short_description": null,
+          "price": 159.9,
+          "cost_price": null,
+          "stock_quantity": 20,
+          "reorder_level": 5,
+          "image_url": null,
+          "sku": "SUP-NOTE-014",
+          "barcode": null,
+          "weight": null,
+          "is_active": true,
+          "is_featured": false,
+          "discount_percentage": 0,
+          "rating": 0,
+          "reviews_count": 0,
+          "views_count": 0,
+          "sales_count": 0,
+          "created_at": "2026-09-10T12:00:00.000Z"
+        },
+        "mensagens": [
+          "Produto criado com sucesso!",
+          "Verificado: Salvo no banco Supabase (projeto-exemplo.supabase.co)"
+        ]
+      }
+order: 1000

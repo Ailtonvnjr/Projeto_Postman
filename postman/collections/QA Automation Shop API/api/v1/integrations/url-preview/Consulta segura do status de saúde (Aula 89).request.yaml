@@ -1,0 +1,19 @@
+$kind: http-request
+description: Demonstra proteção contra OWASP API7 (SSRF) e API10 (Unsafe Consumption of APIs). Exige usuário autenticado e ativo. Apenas a URL literal https://northwind-test-platform.vercel.app/api/v1/health é permitida, sem alterações de protocolo, domínio, porta, caminho, query, fragmento ou credenciais. Timeout de 3 segundos, sem seguir redirecionamentos. Exige sucesso HTTP, application/json e data.status igual a ok (normalizado). Retorna somente o status.
+url: "{{baseUrl}}/api/v1/integrations/url-preview"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "url": "https://northwind-test-platform.vercel.app/api/v1/health"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Consulta segura do status de saúde (Aula 89).resources/examples
+order: 1000

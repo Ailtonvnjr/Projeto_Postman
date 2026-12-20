@@ -1,0 +1,31 @@
+$kind: http-request
+name: Login
+description: "Feature: Autenticação | Cenário: login com credenciais válidas"
+url: '{{baseUrl}}/api/v1/auth/login'
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "admin@qatest.com",
+      "password": "Teste@123"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado um usuário válido / Quando faz login / Então recebe 200 e um token
+      pm.test("Então o status deve ser 200", () => pm.response.to.have.status(200));
+      pm.test("E o tempo de resposta deve ser menor que 1500ms", () => pm.expect(pm.response.responseTime).to.be.below(1500));
+      pm.test("E o Content-Type deve ser JSON", () => pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json"));
+      pm.test("E a resposta deve conter data.token", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.property("data");
+          pm.expect(json.data).to.have.property("token").that.is.a("string").and.is.not.empty;
+          pm.environment.set("token", json.data.token);
+          pm.collectionVariables.set("token", json.data.token);
+      });
+order: 1000

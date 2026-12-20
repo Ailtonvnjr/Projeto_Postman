@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/admin/hash-password"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "password": "Exemplo@123"
+    }
+examples: ./.resources/Gera hash de senha.resources/examples
+order: 1000

@@ -1,0 +1,18 @@
+$kind: collection
+description: ""
+variables:
+  - key: baseUrl
+    value: https://northwind-test-platform.vercel.app
+  - key: product_id
+    value: ""
+  - key: json_web_token_18kc
+    secret: true
+  - key: name
+    value: ""
+    secret: false
+  - key: sku
+    value: ""
+    secret: false
+  - key: supplier_id
+    value: ""
+    secret: false

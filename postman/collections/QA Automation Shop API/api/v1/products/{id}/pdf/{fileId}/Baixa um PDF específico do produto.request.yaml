@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/products/:id/pdf/:fileId"
+method: GET
+headers:
+  Accept: application/pdf
+pathVariables:
+  id: "12"
+  fileId: 123e4567-e89b-42d3-a456-426614174000
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Baixa um PDF específico do produto.resources/examples
+order: 1000

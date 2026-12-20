@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/auth/register"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "full_name": "Maria Silva Santos",
+        "email": "maria.silva@exemplo.com.br",
+        "password": "SenhaForte@2024",
+        "confirmPassword": "SenhaForte@2024"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": null,
+        "mensagens": [
+          "As senhas não coincidem."
+        ]
+      }
+order: 2000

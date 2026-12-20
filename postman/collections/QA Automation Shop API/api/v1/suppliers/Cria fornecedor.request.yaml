@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/suppliers"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "company_name": "Tech Brasil Ltda.",
+      "contact_name": "Marina Costa",
+      "email": "contato@techbrasil.example",
+      "phone": "11987654321",
+      "cnpj": "12345678000195",
+      "uf": "SP"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Cria fornecedor.resources/examples
+order: 3000

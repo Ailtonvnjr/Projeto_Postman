@@ -1,0 +1,8 @@
+$kind: http-request
+description: Retorna o estado dos serviços e informações de teste, automação e métricas. A resposta pública omite testing.sample_data.test_user.password e services.auth.jwt_secret.
+url: "{{baseUrl}}/api/v1/health"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Health Check.resources/examples
+order: 1000

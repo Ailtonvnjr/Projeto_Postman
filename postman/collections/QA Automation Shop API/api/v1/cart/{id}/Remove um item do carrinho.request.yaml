@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/cart/:id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  id: "4029"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Remove um item do carrinho.resources/examples
+order: 2000

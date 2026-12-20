@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/register"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "aluno@example.com",
+      "password": "Exemplo@123",
+      "full_name": "Aluno Exemplo"
+    }
+examples: ./.resources/Cadastro em memória.resources/examples
+order: 1000

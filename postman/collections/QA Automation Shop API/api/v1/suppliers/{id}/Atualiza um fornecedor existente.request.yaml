@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/suppliers/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "1"
+body:
+  type: json
+  content: |-
+    {
+      "company_name": "Tech Brasil Ltda.",
+      "contact_name": "Marina Costa",
+      "email": "contato@techbrasil.example",
+      "phone": "(11) 98765-4321",
+      "cnpj": "12345678000195",
+      "uf": "SP"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Atualiza um fornecedor existente.resources/examples
+order: 4000

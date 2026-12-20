@@ -1,0 +1,38 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/suppliers"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "company_name": "Tech Brasil Ltda.",
+        "contact_name": "Marina Costa",
+        "email": "contato@techbrasil.example",
+        "phone": "11987654321",
+        "cnpj": "12345678000195",
+        "uf": "SP"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": null,
+        "mensagens": [
+          "Token ausente"
+        ]
+      }
+order: 3000

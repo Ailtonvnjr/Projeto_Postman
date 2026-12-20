@@ -1,0 +1,27 @@
+$kind: http-request
+name: Cadastro - senhas diferentes
+description: "Feature: Autenticação | Cenário: confirmPassword diferente de password"
+url: '{{baseUrl}}/api/v1/auth/register'
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "full_name": "Maria Silva Santos",
+      "email": "invalido.{{$timestamp}}@exemplo.com.br",
+      "password": "SenhaForte@2024",
+      "confirmPassword": "OutraSenha@2024"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado senhas diferentes / Quando cadastra / Então recebe erro de validação
+      pm.test("Então o status deve ser 400 ou 422", () => pm.expect(pm.response.code).to.be.oneOf([400, 422]));
+      pm.test("E deve retornar mensagem de erro", () => {
+          const json = pm.response.json();
+          pm.expect(json.mensagens).to.be.an("array").that.is.not.empty;
+      });
+order: 5000

@@ -1,0 +1,27 @@
+$kind: http-request
+name: Cadastro - sem token
+description: "Feature: Produtos | Cenário: cadastrar produto sem autenticação"
+url: '{{baseUrl}}/api/v1/products'
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Produto sem token",
+      "price": 10.5,
+      "stock_quantity": 1,
+      "sku": "SKU_SEMTOKEN",
+      "category_id": 10,
+      "supplier_id": 33
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado nenhum token / Quando cadastra / Então acesso negado
+      pm.test("Então o status deve ser 401 ou 403", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));
+order: 2000

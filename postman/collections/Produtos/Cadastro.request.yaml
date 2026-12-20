@@ -1,0 +1,46 @@
+$kind: http-request
+name: Cadastro
+description: "Feature: Produtos | Cenário: cadastrar produto válido (execute Login antes)"
+url: '{{baseUrl}}/api/v1/products'
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{name}}",
+      "price": 549.99,
+      "stock_quantity": 88,
+      "sku": "{{sku}}",
+      "category_id": 10,
+      "supplier_id": {{supplier_id}}
+    }
+auth:
+  type: bearer
+  credentials:
+    token: '{{token}}'
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      pm.collectionVariables.set("name", pm.variables.replaceIn("{{$randomProductName}}"));
+      pm.collectionVariables.set("sku", `SKU_${Math.floor(Math.random() * 900000) + 100000}`);
+      pm.collectionVariables.set("supplier_id", 33);
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado dados válidos e token / Quando cadastra produto / Então produto é criado
+      pm.test("Então o status deve ser 201", () => pm.response.to.have.status(201));
+      pm.test("E o tempo de resposta deve ser menor que 1500ms", () => pm.expect(pm.response.responseTime).to.be.below(1500));
+      pm.test("E a resposta deve refletir os dados enviados", () => {
+          const data = pm.response.json().data;
+          pm.expect(data).to.be.an("object");
+          pm.expect(data).to.have.property("id");
+          pm.expect(data.name).to.eql(pm.collectionVariables.get("name"));
+          pm.expect(data.sku).to.eql(pm.collectionVariables.get("sku"));
+          pm.expect(Number(data.price)).to.eql(549.99);
+          pm.collectionVariables.set("product_id", data.id);
+      });
+order: 1000

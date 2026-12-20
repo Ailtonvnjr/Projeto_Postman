@@ -1,0 +1,16 @@
+$kind: http-request
+description: Rota administrativa. Remove todos os arquivos (imagens e PDFs) do storage de produtos. Requer header x-admin-key.
+url: "{{baseUrl}}/api/v1/products/storage/cleanup"
+method: DELETE
+headers:
+  - key: x-admin-key
+    value: senha-secreta-do-everton
+    description: Chave secreta para autorizar a limpeza
+  - key: Accept
+    value: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Apaga TODOS os arquivos de produtos (Cuidado!).resources/examples
+order: 1000

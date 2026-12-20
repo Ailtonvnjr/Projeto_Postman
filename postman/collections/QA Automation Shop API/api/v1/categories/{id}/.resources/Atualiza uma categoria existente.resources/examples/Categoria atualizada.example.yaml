@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/categories/:id"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: "1"
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Eletrônicos",
+        "description": "Produtos eletrônicos variados"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 1,
+          "name": "Eletrônicos",
+          "description": "Produtos eletrônicos variados",
+          "slug": "eletronicos"
+        },
+        "mensagens": [
+          "Categoria atualizada"
+        ]
+      }
+order: 1000

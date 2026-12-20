@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/health"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "status": "error",
+          "timestamp": "Exemplo de erro retornado pela API",
+          "services": {
+            "database": {
+              "status": "disconnected",
+              "error": "Exemplo de erro retornado pela API"
+            },
+            "auth": {
+              "status": "unknown"
+            }
+          }
+        },
+        "mensagens": [
+          "Supabase inativo"
+        ]
+      }
+order: 2000

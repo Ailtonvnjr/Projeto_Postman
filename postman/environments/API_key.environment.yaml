@@ -1,0 +1,10 @@
+name: API_key
+values:
+  - key: token
+    secret: true
+    source:
+      provider: postman
+      postman:
+        type: cloud
+        secretId: 73db4519-85d3-4380-bf57-a0fe647ce3d2
+        vaultId: 6df85ce7-3e1d-40af-aaf4-cb00e830a536

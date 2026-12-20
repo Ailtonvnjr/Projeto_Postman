@@ -1,0 +1,24 @@
+$kind: http-request
+name: Dados do usuário logado
+description: "Feature: Autenticação | Cenário: GET /me com token válido (execute Login antes)"
+url: '{{baseUrl}}/api/v1/auth/me'
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: '{{token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado um token válido / Quando consulta /me / Então recebe os dados do usuário
+      pm.test("Então o status deve ser 200", () => pm.response.to.have.status(200));
+      pm.test("E o tempo de resposta deve ser menor que 1500ms", () => pm.expect(pm.response.responseTime).to.be.below(1500));
+      pm.test("E deve retornar e-mail do usuário", () => {
+          const json = pm.response.json();
+          const user = json.data && (json.data.user || json.data);
+          pm.expect(user).to.have.property("email");
+      });
+order: 6000

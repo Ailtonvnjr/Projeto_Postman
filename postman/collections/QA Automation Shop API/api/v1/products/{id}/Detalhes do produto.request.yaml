@@ -1,0 +1,14 @@
+$kind: http-request
+description: Busca um produto pelo ID com categoria e fornecedor.
+url: "{{baseUrl}}/api/v1/products/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "12"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Detalhes do produto.resources/examples
+order: 4000

@@ -1,0 +1,63 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/suppliers/:id/products?page=1&limit=10"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  queryParams:
+    page: "1"
+    limit: "10"
+  pathVariables:
+    id: "1"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 1,
+            "name": "Mouse sem fio",
+            "price": 129.9,
+            "stock_quantity": 20,
+            "sku": "MOUSE-001",
+            "categories": {
+              "name": "Periféricos"
+            },
+            "suppliers": {
+              "company_name": "Tech Brasil Ltda."
+            }
+          },
+          {
+            "id": 2,
+            "name": "Teclado mecânico",
+            "price": 249.9,
+            "stock_quantity": 12,
+            "sku": "TEC-002",
+            "categories": {
+              "name": "Periféricos"
+            },
+            "suppliers": {
+              "company_name": "Tech Brasil Ltda."
+            }
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 10,
+          "total": 2,
+          "totalPages": 1
+        },
+        "mensagens": [
+          "2 produtos encontrados para o fornecedor Tech Brasil Ltda.."
+        ]
+      }
+order: 1000

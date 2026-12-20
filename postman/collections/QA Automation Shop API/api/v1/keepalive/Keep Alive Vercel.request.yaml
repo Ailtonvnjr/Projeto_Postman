@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/keepalive"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Keep Alive Vercel.resources/examples
+order: 1000

@@ -1,0 +1,25 @@
+$kind: http-request
+name: Login - campos vazios
+description: "Feature: Autenticação | Cenário: login sem e-mail e senha"
+url: '{{baseUrl}}/api/v1/auth/login'
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "",
+      "password": ""
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado campos vazios / Quando faz login / Então recebe erro de validação
+      pm.test("Então o status deve ser 400, 401 ou 422", () => pm.expect(pm.response.code).to.be.oneOf([400, 401, 422]));
+      pm.test("E não deve retornar token", () => {
+          const json = pm.response.json();
+          pm.expect(json.data && json.data.token).to.be.undefined;
+      });
+order: 3000

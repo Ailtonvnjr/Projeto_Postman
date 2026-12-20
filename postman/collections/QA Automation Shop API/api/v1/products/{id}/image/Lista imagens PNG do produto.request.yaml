@@ -1,0 +1,14 @@
+$kind: http-request
+description: Retorna a lista de imagens associadas ao produto com seus IDs para download individual.
+url: "{{baseUrl}}/api/v1/products/:id/image"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "12"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Lista imagens PNG do produto.resources/examples
+order: 2000

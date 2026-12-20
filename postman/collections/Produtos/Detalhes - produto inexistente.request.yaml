@@ -1,0 +1,25 @@
+$kind: http-request
+name: Detalhes - produto inexistente
+description: "Feature: Produtos | Cenário: consultar id que não existe"
+url: '{{baseUrl}}/api/v1/products/:id'
+method: GET
+pathVariables:
+  - key: id
+    value: '99999999'
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: '{{token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado um id inexistente / Quando consulta / Então recebe 404
+      pm.test("Então o status deve ser 404", () => pm.response.to.have.status(404));
+      pm.test("E deve retornar mensagem de erro", () => {
+          const json = pm.response.json();
+          pm.expect(json.mensagens).to.be.an("array").that.is.not.empty;
+      });
+order: 6000

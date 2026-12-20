@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/admin/hash-password"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "password": "Exemplo@123"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "password": "Exemplo@123",
+          "hash": "$2b$10$hash.ilustrativo"
+        },
+        "mensagens": [
+          "Use este hash no UPDATE do banco"
+        ]
+      }
+order: 1000

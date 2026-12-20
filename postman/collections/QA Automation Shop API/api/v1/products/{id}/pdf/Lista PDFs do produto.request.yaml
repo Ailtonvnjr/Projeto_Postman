@@ -1,0 +1,14 @@
+$kind: http-request
+description: Retorna a lista de arquivos PDF (manuais, especificações) associados ao produto.
+url: "{{baseUrl}}/api/v1/products/:id/pdf"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  id: "12"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Lista PDFs do produto.resources/examples
+order: 2000

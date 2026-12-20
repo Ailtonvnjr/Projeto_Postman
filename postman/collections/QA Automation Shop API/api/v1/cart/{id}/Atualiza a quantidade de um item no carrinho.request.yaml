@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/cart/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "4029"
+body:
+  type: json
+  content: |-
+    {
+      "quantity": 1
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Atualiza a quantidade de um item no carrinho.resources/examples
+order: 1000

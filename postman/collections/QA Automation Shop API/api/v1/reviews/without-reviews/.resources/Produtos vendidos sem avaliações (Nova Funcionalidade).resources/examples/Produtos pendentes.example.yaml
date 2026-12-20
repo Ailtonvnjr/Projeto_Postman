@@ -1,0 +1,38 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/reviews/without-reviews"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 7,
+            "name": "Monitor 27\" 144Hz Gamer",
+            "price": 1799.9,
+            "sales_count": 34
+          },
+          {
+            "id": 12,
+            "name": "Notebook Core i7 16GB",
+            "price": 5299,
+            "sales_count": 18
+          }
+        ],
+        "mensagens": [
+          "Produtos sem avaliação carregados com sucesso."
+        ]
+      }
+order: 1000

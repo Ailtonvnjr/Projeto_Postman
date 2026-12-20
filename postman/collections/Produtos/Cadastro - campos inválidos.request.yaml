@@ -1,0 +1,33 @@
+$kind: http-request
+name: Cadastro - campos inválidos
+description: "Feature: Produtos | Cenário: nome vazio e preço negativo"
+url: '{{baseUrl}}/api/v1/products'
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "",
+      "price": -1,
+      "stock_quantity": -5,
+      "sku": "",
+      "category_id": 10,
+      "supplier_id": 33
+    }
+auth:
+  type: bearer
+  credentials:
+    token: '{{token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado campos inválidos / Quando cadastra / Então recebe erro de validação
+      pm.test("Então o status deve ser 400 ou 422", () => pm.expect(pm.response.code).to.be.oneOf([400, 422]));
+      pm.test("E deve retornar mensagem de erro", () => {
+          const json = pm.response.json();
+          pm.expect(json.mensagens).to.be.an("array").that.is.not.empty;
+      });
+order: 3000

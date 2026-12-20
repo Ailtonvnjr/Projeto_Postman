@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/categories?page=1&limit=10"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: page
+    value: "1"
+    description: Número da página
+  - key: limit
+    value: "10"
+    description: "Quantidade de itens por página (padrão: 10, máximo: 100)."
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Lista categorias com paginação.resources/examples
+order: 2000

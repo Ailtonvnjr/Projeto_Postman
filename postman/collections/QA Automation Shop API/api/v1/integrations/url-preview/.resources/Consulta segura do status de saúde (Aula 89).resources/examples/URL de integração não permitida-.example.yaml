@@ -1,0 +1,34 @@
+$kind: http-example
+name: URL de integração não permitida.
+request:
+  url: "{{baseUrl}}/api/v1/integrations/url-preview"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "url": "https://northwind-test-platform.vercel.app/api/v1/health"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": null,
+        "mensagens": [
+          "URL de integração não permitida."
+        ]
+      }
+order: 2000

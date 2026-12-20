@@ -1,0 +1,26 @@
+$kind: http-request
+name: Detalhes do produto
+description: "Feature: Produtos | Cenário: consultar produto por id (execute Cadastro antes)"
+url: '{{baseUrl}}/api/v1/products/:id'
+method: GET
+pathVariables:
+  - key: id
+    value: '{{product_id}}'
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: '{{token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado um id existente / Quando consulta / Então recebe o produto
+      pm.test("Então o status deve ser 200", () => pm.response.to.have.status(200));
+      pm.test("E o id retornado deve ser o solicitado", () => {
+          const data = pm.response.json().data;
+          pm.expect(String(data.id)).to.eql(String(pm.collectionVariables.get("product_id")));
+          pm.expect(data).to.include.keys("name", "price", "sku");
+      });
+order: 5000

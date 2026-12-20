@@ -1,0 +1,14 @@
+$kind: http-request
+name: Dados do usuário - sem token
+description: "Feature: Autenticação | Cenário: GET /me sem token"
+url: '{{baseUrl}}/api/v1/auth/me'
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado nenhum token / Quando consulta /me / Então acesso é negado
+      pm.test("Então o status deve ser 401 ou 403", () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));
+order: 7000

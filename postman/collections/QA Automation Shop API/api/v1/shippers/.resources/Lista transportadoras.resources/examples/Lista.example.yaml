@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/shippers"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": 1,
+            "company_name": "Correios SEDEX",
+            "phone": "(11) 3003-0100",
+            "email": "sedex@correios.com.br"
+          },
+          {
+            "id": 2,
+            "company_name": "Jadlog Express",
+            "phone": "(11) 4002-7200",
+            "email": "atendimento@jadlog.com.br"
+          }
+        ],
+        "mensagens": []
+      }
+order: 1000

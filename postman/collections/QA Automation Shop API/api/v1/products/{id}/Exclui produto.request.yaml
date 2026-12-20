@@ -1,0 +1,14 @@
+$kind: http-request
+description: Remove um produto do catálogo. Produtos vinculados a pedidos ou carrinho não podem ser excluídos.
+url: "{{baseUrl}}/api/v1/products/:id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  id: "12"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Exclui produto.resources/examples
+order: 7000

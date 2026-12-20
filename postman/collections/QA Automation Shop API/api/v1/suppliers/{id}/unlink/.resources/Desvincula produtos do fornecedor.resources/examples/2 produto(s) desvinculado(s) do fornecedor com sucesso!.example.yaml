@@ -1,0 +1,53 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/suppliers/:id/unlink"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: "1"
+  body:
+    type: json
+    content: |-
+      {
+        "product_ids": [
+          1,
+          2
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "updated_count": 2,
+          "updated_products": [
+            {
+              "id": 1,
+              "name": "Mouse sem fio",
+              "supplier_id": null
+            },
+            {
+              "id": 2,
+              "name": "Teclado mecânico",
+              "supplier_id": null
+            }
+          ],
+          "supplier_id": 1
+        },
+        "mensagens": [
+          "2 produto(s) desvinculado(s) do fornecedor com sucesso!"
+        ]
+      }
+order: 1000

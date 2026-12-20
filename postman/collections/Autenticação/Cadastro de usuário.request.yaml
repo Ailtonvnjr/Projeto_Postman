@@ -1,0 +1,37 @@
+$kind: http-request
+name: Cadastro de usuário
+description: "Feature: Autenticação | Cenário: cadastro com dados válidos (e-mail aleatório)"
+url: '{{baseUrl}}/api/v1/auth/register'
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "full_name": "Maria Silva Santos",
+      "email": "{{user_email}}",
+      "password": "SenhaForte@2024",
+      "confirmPassword": "SenhaForte@2024"
+    }
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: |-
+      pm.collectionVariables.set("user_email", `qa.${Date.now()}@exemplo.com.br`);
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado dados válidos / Quando cadastra / Então usuário é criado
+      pm.test("Então o status deve ser 200 ou 201", () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));
+      pm.test("E o tempo de resposta deve ser menor que 1500ms", () => pm.expect(pm.response.responseTime).to.be.below(1500));
+      pm.test("E a resposta não deve expor a senha", () => {
+          pm.expect(pm.response.text()).to.not.include("SenhaForte@2024");
+      });
+      pm.test("E deve retornar o e-mail cadastrado", () => {
+          const json = pm.response.json();
+          const user = json.data && (json.data.user || json.data);
+          pm.expect(user.email).to.eql(pm.collectionVariables.get("user_email"));
+      });
+order: 4000

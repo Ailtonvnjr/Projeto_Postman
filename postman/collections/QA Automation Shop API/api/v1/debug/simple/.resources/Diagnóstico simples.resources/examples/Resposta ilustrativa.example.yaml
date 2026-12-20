@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/debug/simple"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "authHeader": null,
+          "headers": {
+            "host": "localhost:3000"
+          },
+          "timestamp": "2026-09-07T00:00:00.000Z"
+        },
+        "mensagens": [
+          "Debug simples"
+        ]
+      }
+order: 1000

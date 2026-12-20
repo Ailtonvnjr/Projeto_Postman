@@ -1,0 +1,22 @@
+$kind: http-request
+description: Atualiza apenas os campos informados. Pelo menos um campo é obrigatório.
+url: "{{baseUrl}}/api/v1/products/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  id: "12"
+body:
+  type: json
+  content: |-
+    {
+      "price": 259.9,
+      "stock_quantity": 180
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Atualiza parcialmente um produto (PATCH).resources/examples
+order: 6000

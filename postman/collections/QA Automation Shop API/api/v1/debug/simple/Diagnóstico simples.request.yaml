@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/debug/simple"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Diagnóstico simples.resources/examples
+order: 1000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/suppliers?search=Tech"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: search
+    value: Tech
+    description: Busca por ID numérico, razão social, contato ou e-mail.
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearerToken}}"
+examples: ./.resources/Lista fornecedores.resources/examples
+order: 2000

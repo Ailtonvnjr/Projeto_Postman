@@ -1,0 +1,46 @@
+$kind: http-example
+name: Fornecedor encontrado com sucesso.
+request:
+  url: "{{baseUrl}}/api/v1/suppliers/:id"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: "1"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 1,
+          "company_name": "Tech Brasil Ltda.",
+          "contact_name": "Marina Costa",
+          "contact_title": "Gerente comercial",
+          "email": "contato@techbrasil.example",
+          "phone": "11987654321",
+          "cnpj": "12345678000195",
+          "street": "Avenida Central, 100",
+          "city": "São Paulo",
+          "zip_code": "01001000",
+          "country": "Brazil",
+          "website": "https://techbrasil.example",
+          "rating": 4.5,
+          "is_active": true,
+          "notes": "Fornecedor homologado",
+          "created_at": "2026-08-15T10:30:00.000Z",
+          "uf": "SP"
+        },
+        "mensagens": [
+          "Fornecedor encontrado com sucesso."
+        ]
+      }
+order: 1000

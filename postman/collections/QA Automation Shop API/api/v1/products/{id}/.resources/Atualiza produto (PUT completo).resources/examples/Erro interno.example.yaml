@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/products/:id"
+  method: PUT
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: "12"
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Teclado Mecânico Wireless",
+        "price": 549.99,
+        "stock_quantity": 37,
+        "sku": "TCMW-2024B",
+        "category_id": 1,
+        "supplier_id": 1
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": null,
+        "mensagens": [
+          "Erro ao atualizar produto."
+        ]
+      }
+order: 6000

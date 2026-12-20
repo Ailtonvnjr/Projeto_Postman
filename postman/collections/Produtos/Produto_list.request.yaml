@@ -1,0 +1,33 @@
+$kind: http-request
+name: Produto_list
+description: "Feature: Produtos | Cenário: listar produtos filtrando por categoria e fornecedor"
+url: '{{baseUrl}}/api/v1/products?category_id=10&supplier_id=33'
+method: GET
+queryParams:
+  - key: category_id
+    value: '10'
+  - key: supplier_id
+    value: '33'
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: '{{token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Dado filtros válidos / Quando lista produtos / Então recebe a lista filtrada
+      pm.test("Então o status deve ser 200", () => pm.response.to.have.status(200));
+      pm.test("E o tempo de resposta deve ser menor que 1500ms", () => pm.expect(pm.response.responseTime).to.be.below(1500));
+      pm.test("E data deve ser uma lista de produtos com campos obrigatórios", () => {
+          const json = pm.response.json();
+          const list = Array.isArray(json.data) ? json.data : (json.data && (json.data.products || json.data.items));
+          pm.expect(list).to.be.an("array");
+          list.forEach(p => {
+              pm.expect(p).to.include.keys("id", "name", "price");
+              pm.expect(Number(p.price)).to.be.at.least(0);
+          });
+      });
+order: 4000

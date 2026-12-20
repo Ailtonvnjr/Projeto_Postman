@@ -1,0 +1,43 @@
+$kind: http-example
+name: Produto carregado com sucesso.
+request:
+  url: "{{baseUrl}}/api/v1/products/:id"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  pathVariables:
+    id: "12"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "data": {
+          "id": 12,
+          "name": "Teclado Mecânico",
+          "price": 349.9,
+          "stock_quantity": 18,
+          "sku": "TEC-MEC-012",
+          "category_id": 3,
+          "supplier_id": 2,
+          "slug": "teclado-mecanico",
+          "categories": {
+            "name": "Periféricos"
+          },
+          "suppliers": {
+            "company_name": "Tech Brasil Ltda."
+          }
+        },
+        "mensagens": [
+          "Produto carregado com sucesso."
+        ]
+      }
+order: 1000

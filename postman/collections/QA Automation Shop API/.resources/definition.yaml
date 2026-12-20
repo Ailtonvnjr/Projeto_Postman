@@ -1,0 +1,10 @@
+$kind: collection
+description: |-
+  API completa do Northwind Test Platform - Todos os endpoints com exemplos realistas
+
+  Contact Support:
+   Name: QA Automation Team
+   Email: contato@gotasdetecnologia.com.br
+variables:
+  baseUrl: http://localhost:3000
+  baseUrl1: https://northwind-test-platform.vercel.app
